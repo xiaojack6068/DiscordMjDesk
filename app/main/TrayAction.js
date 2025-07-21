@@ -1,15 +1,11 @@
 'use strict';
 // 引入模块
-const { app, Menu, Tray, nativeImage, shell, BrowserWindow } = require('electron');
+const { Menu, Tray, nativeImage, shell, BrowserWindow } = require('electron');
 const path = require('node:path');
 const { APP_NAME } = require('../config/config');
-const { AppActions } = require('./appActions');
+const { AppActions } = require('./AppAction');
 
-// -----定义常量-----
-/**
- * 托盘图标路径
- * @type {Electron.NativeImage}
- */
+// 设置托盘图标路径
 const trayImagePath =  nativeImage.createFromPath(path.join(
     __dirname,
     '..',

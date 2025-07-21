@@ -1,10 +1,11 @@
 // Modules to control application life and create native browser window
-const {app, BrowserWindow} = require('electron')
+const {app, BrowserWindow, Menu} = require('electron')
 const log = require('electron-log')
 const path = require('node:path')
 const os = require('os')
 const {TrayClass} = require('./app/main/TrayAction');
-const {AppActions} = require('./app/main/AppActions');
+const {AppActions} = require('./app/main/AppAction');
+require('./app/main/processListeners'); // 异常监听、信号监听
 
 // 导入应用配置
 const {
@@ -56,6 +57,9 @@ function createWindow() {
 // 当 Electron 完成初始化并准备好创建浏览器窗口时，调用此方法
 // 一些 API 只能在事件发生后使用
 app.whenReady().then(() => {
+    // 禁用菜单栏
+    Menu.setApplicationMenu(null);
+    // 创建窗口
     createWindow()
 
     app.on('activate', function () {
