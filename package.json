@@ -6,6 +6,7 @@
   "scripts": {
     "requirement": "npm install",
     "start": "electron .",
+    "start:dev": "electron . --devtools",
     "build": "electron-builder",
     "clear": "node -e \"const fs=require('fs'); const path=require('path'); const os=require('os'); try{fs.rmSync(path.join(os.homedir(),'Discord-Cache'),{recursive:true,force:true}); console.log('缓存清理完成');}catch(e){console.log('清理完成或无需清理');}\""
   },
@@ -25,6 +26,7 @@
     "appId": "com.discord.app",
     "productName": "Discord",
     "icon": "app/icons/icon",
+    "artifactName": "${productName}-${os}-${arch}-${version}.${ext}",
     "target": "nsis",
     "nsis": {
       "oneClick": false,
