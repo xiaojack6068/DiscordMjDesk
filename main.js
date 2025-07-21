@@ -1,33 +1,48 @@
 // Modules to control application life and create native browser window
 const { app, BrowserWindow } = require('electron')
+const { log } = require('node:console')
 const path = require('node:path')
+const os = require('os')
+
+// 设置缓存路径到项目根目录下的 cache 文件夹
+const userDataPath = path.join(__dirname, 'cache', 'userdata')
+const cachePath = path.join(__dirname, 'cache', 'cache')
+log("用户数据路径:", userDataPath)
+log("缓存路径:", cachePath)
+
+// 设置应用数据和缓存路径
+app.setPath('userData', userDataPath)
+app.setPath('cache', cachePath)
+
 
 function createWindow () {
-  // Create the browser window.
+  // 创建浏览器窗口
   const mainWindow = new BrowserWindow({
     width: 800,
     height: 600,
+    icon: path.join(__dirname, 'app', 'icons/icon.png'), // 跨平台推荐用png
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js')
+      preload: path.join(__dirname, 'app', 'js', 'communt', 'renderer.js'),
+      // 添加缓存相关配置
+      nodeIntegration: false,
+      contextIsolation: true
     }
   })
 
-  // and load the index.html of the app.
-  mainWindow.loadFile('index.html')
+  // 加载主页面 index.html  
+  mainWindow.loadFile(path.join(__dirname, 'app', 'index.html'))
 
-  // Open the DevTools.
+  // 打开开发者工具 开发时使用
   // mainWindow.webContents.openDevTools()
 }
 
-// This method will be called when Electron has finished
-// initialization and is ready to create browser windows.
-// Some APIs can only be used after this event occurs.
+// 当 Electron 完成初始化并准备好创建浏览器窗口时，调用此方法
+// 一些 API 只能在事件发生后使用
 app.whenReady().then(() => {
   createWindow()
 
   app.on('activate', function () {
-    // On macOS it's common to re-create a window in the app when the
-    // dock icon is clicked and there are no other windows open.
+    // 在 macOS 上，当点击 dock 图标且没有其他窗口打开时，通常会重新创建一个窗口
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
   })
 })
@@ -35,9 +50,11 @@ app.whenReady().then(() => {
 // Quit when all windows are closed, except on macOS. There, it's common
 // for applications and their menu bar to stay active until the user quits
 // explicitly with Cmd + Q.
+// 当所有窗口关闭时，退出应用程序，除了 macOS 上，通常应用程序和菜单栏会保持活动状态，直到用户明确退出
 app.on('window-all-closed', function () {
   if (process.platform !== 'darwin') app.quit()
 })
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.
+// 在这里可以包含应用程序的其余特定主进程代码。您也可以将它们放在单独的文件中，并在需要时在这里 require 它们。

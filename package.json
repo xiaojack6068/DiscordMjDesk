@@ -1,22 +1,46 @@
 {
-  "name": "minimal-repro",
-  "version": "1.0.0",
-  "description": "A minimal Electron application",
+  "name": "Discord",
+  "version": "1.0.250721",
+  "description": "A Fast Discord Client",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "requirement": "npm install",
+    "start": "electron .",
+    "build": "electron-builder",
+    "clear": "node -e \"const fs=require('fs'); const path=require('path'); const os=require('os'); try{fs.rmSync(path.join(os.homedir(),'Discord-Cache'),{recursive:true,force:true}); console.log('缓存清理完成');}catch(e){console.log('清理完成或无需清理');}\""
   },
-  "repository": "https://github.com/electron/minimal-repro",
+  "repository": "https://github.com/electron/Discord",
   "keywords": [
-    "Electron",
-    "quick",
-    "start",
-    "tutorial",
-    "demo"
+    "Discord",
+    "Fast",
+    "Client"
   ],
   "author": "GitHub",
   "license": "CC0-1.0",
   "devDependencies": {
-    "electron": "^37.2.3"
+    "electron": "^37.2.3",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.discord.app",
+    "productName": "Discord",
+    "icon": "app/icons/icon",
+    "target": "nsis",
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "engines": {
+    "node": "22.14.0",
+    "npm": "10.9.2"
+  },
+  "dependencies": {
+    "axios": "^1.5.1",
+    "crypto-js": "^4.2.0",
+    "electron-log": "^5.4.1",
+    "iconv-lite": "^0.6.3",
+    "node-machine-id": "^1.1.12",
+    "safer-buffer": "^2.1.2"
   }
 }
