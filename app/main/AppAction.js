@@ -1,5 +1,5 @@
 // app/core/AppActions.js
-const { app, dialog } = require('electron');
+const {app} = require('electron');
 const log = require('electron-log');
 
 class AppActions {
@@ -7,7 +7,7 @@ class AppActions {
      * 退出应用
      * @returns {void}
      */
-    static appQuit(mainWindow) {
+    static appQuit() {
         // TODO 退出应用之前发送退出信号给服务端
         // sendQuitSignalToServer();
 
@@ -30,4 +30,4 @@ class AppActions {
     }
 }
 
-module.exports = { AppActions };
+module.exports = {AppActions};
