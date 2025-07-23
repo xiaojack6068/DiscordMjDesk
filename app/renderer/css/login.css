@@ -1,0 +1,439 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #5865f2;
+    color: #ffffff;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Background image */
+.login-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* Logo container */
+.logo-container {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    z-index: 1000;
+}
+
+.discord-logo {
+    width: auto;
+}
+
+/* Main login container */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Login card - 包含左右两栏的主容器 */
+.login-card {
+    display: flex;
+    background-color: #36393f;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    max-width: 800px;
+    width: 100%;
+    min-height: 500px;
+}
+
+/* Login form section - 左侧 */
+.login-form {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 400px;
+}
+
+/* Welcome text */
+.welcome-text {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.welcome-text h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.welcome-text p {
+    font-size: 16px;
+    color: #b5bac1;
+    font-weight: 400;
+}
+
+/* Form styles */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #b5bac1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.required {
+    color: #f23f42;
+}
+
+/* Input styles */
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    background-color: #202225;
+    border: 1px solid #202225;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    padding: 12px;
+    transition: border-color 0.15s ease-in-out;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+    outline: none;
+    border-color: #5865f2;
+}
+
+input[type="text"]::placeholder,
+input[type="password"]::placeholder,
+input[type="email"]::placeholder {
+    color: #72767d;
+}
+
+/* Authorization input group */
+.auth-input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.server-select {
+    flex: 1;
+    background-color: #202225;
+    border: 1px solid #202225;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+}
+
+.server-select:focus {
+    outline: none;
+    border-color: #5865f2;
+}
+
+.server-select option {
+    background-color: #202225;
+    color: #ffffff;
+}
+
+.search-btn {
+    background-color: #5865f2;
+    border: none;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.search-btn:hover {
+    background-color: #4752c4;
+}
+
+.search-btn:disabled {
+    background-color: #5865f2;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-group small {
+    font-size: 12px;
+    color: #72767d;
+    margin-top: 4px;
+}
+
+/* Login button */
+.login-btn {
+    background-color: #5865f2;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+    margin-top: 20px;
+}
+
+.login-btn:hover {
+    background-color: #4752c4;
+}
+
+.login-btn:disabled {
+    background-color: #5865f2;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Network status */
+#network-status {
+    margin-top: 16px;
+}
+
+.network-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #b5bac1;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-unavailable {
+    color: #f23f42;
+}
+
+.status-unavailable.status-dot {
+    background-color: #f23f42;
+}
+
+.status-available {
+    color: #3ba55d;
+}
+
+.status-available.status-dot {
+    background-color: #3ba55d;
+}
+
+.status-link {
+    color: #5865f2;
+    text-decoration: none;
+}
+
+.status-link:hover {
+    text-decoration: underline;
+}
+
+/* QR Code section - 右侧 */
+.qr-section {
+    flex: 0 0 300px;
+    background-color: #2f3136;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    border-left: 1px solid #42464d;
+}
+
+.qr-container {
+    text-align: center;
+}
+
+.qr-container img {
+    width: 176px;
+    height: 176px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    background-color: #ffffff;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    object-fit: contain;
+    /* 为空白二维码预留位置 */
+    border: 2px solid #42464d;
+    box-sizing: border-box;
+}
+
+/* 二维码加载状态 */
+.qr-container img[src=""],
+.qr-container img:not([src]) {
+    background-color: #36393f;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='%23b5bac1' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 40px 40px;
+}
+
+.qr-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.qr-info p {
+    font-size: 14px;
+    color: #b5bac1;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.qr-info small {
+    font-size: 12px;
+    color: #5865f2;
+    cursor: pointer;
+}
+
+.qr-info small:hover {
+    text-decoration: underline;
+}
+
+/* Contacts section */
+.contacts {
+    text-align: center;
+    border-top: 1px solid #42464d;
+    padding-top: 24px;
+}
+
+.contacts h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.contacts p {
+    font-size: 12px;
+    color: #b5bac1;
+    line-height: 1.4;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .login-card {
+        flex-direction: column;
+        max-width: 500px;
+    }
+    
+    .qr-section {
+        flex: none;
+        border-left: none;
+        border-top: 1px solid #42464d;
+        padding: 24px;
+    }
+    
+    .login-form {
+        min-width: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-container {
+        top: 16px;
+        left: 16px;
+    }
+    
+    .discord-logo {
+        height: 28px;
+    }
+    
+    .login-container {
+        padding: 16px;
+    }
+    
+    .login-form,
+    .qr-section {
+        padding: 24px;
+    }
+    
+    .welcome-text h1 {
+        font-size: 20px;
+    }
+    
+    .welcome-text p {
+        font-size: 14px;
+    }
+    
+    .qr-container img {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 12px;
+    }
+    
+    .login-form,
+    .qr-section {
+        padding: 20px;
+    }
+    
+    .qr-section {
+        padding: 16px;
+    }
+    
+    .qr-container img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Dark scrollbar for webkit browsers */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2f3136;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #42464d;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5c6066;
+} 

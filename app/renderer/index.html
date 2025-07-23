@@ -1,19 +1,133 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="UTF-8">
-    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
-    <link href="./css/index.css" rel="stylesheet">
-    <title>Discord</title>
-  </head>
-  <body>
-    <h1>Hello World!</h1>
-    We are using Node.js <span id="node-version"></span>,
-    Chromium <span id="chrome-version"></span>,
-    and Electron <span id="electron-version"></span>.
 
-     <!-- 你也可以在这个进程中引入其他文件 -->
-    <script src="../main/renderer.js"></script>
-  </body>
+<head>
+  <title>Discord</title>
+  <!-- 引入第三方库 -->
+  <script src="./public/jquery-3.7.1.min.js"></script>
+  <script src="./public/layer-v3.5.1/layer/layer.js"></script>
+
+  <!-- 引入基础样式 -->
+  <link rel="stylesheet" href="./css/login.css">
+  <link rel="stylesheet" href="./css/qr_code.css">
+  <link rel="stylesheet" href="./css/announcement.css">    
+  <link rel="stylesheet" href="./css/link.css">
+  
+  <!-- 补充样式 -->
+  <style>  
+    .loading-text {
+      color: #72767d;
+      font-style: italic;
+    }
+    
+    .error-text {
+      color: #f04747;
+      font-style: italic;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 背景图 -->
+  <img class="login-background" src="./img/login_background.svg" alt="背景">
+
+  <!-- 左上角Discord Logo -->
+  <div class="logo-container">
+    <img src="./img/login_logo.svg" alt="Discord" class="discord-logo">
+  </div>
+
+  <!-- 主登录容器 -->
+  <div class="login-container">
+    <!-- 登录卡片 -->
+    <div class="login-card">
+      <!-- 左侧：登录表单 -->
+      <div class="login-form">
+        <!-- 欢迎文本 -->
+        <div class="welcome-text">
+          <h1>欢迎回来！</h1>
+          <p>很高兴再次见到您！</p>
+        </div>
+
+        <!-- 公告区域 -->
+        <div class="announcement-container" style="display: none;">
+          <div class="announcement-header">
+            <!-- <img src="./img/announcement_icon.svg" alt="公告" onerror="this.src='./img/info_icon.png'"> -->
+            <h2>系统公告</h2>
+          </div>
+          <div id="announcement-content" class="announcement-content">
+            <p class="loading-text">公告加载中...</p>
+          </div>
+        </div>
+
+        <!-- 登录表单 -->
+        <form class="auth-form" onsubmit="return false;">
+          <div class="form-group">
+            <label for="password">密码 <span class="required">*</span></label>
+            <input id="password" type="password" required>
+            <small><a href="https://www.yuque.com/tangsengtage/qf9xv0/zopg93mv8fxbzvlw"
+                class="status-link">使用教程</a></small>
+          </div>
+
+          <button type="button" id="login" class="login-btn">登录</button>
+
+          <!-- 网络状态显示 -->
+          <div id="network-status">
+            <div id="type1" class="network-indicator" style="display: none;">
+              当前网络可用性：
+              <span class="status-dot status-unavailable"></span>
+              <span class="status-text status-unavailable">不可用</span>
+              <a href="https://discord.com/login" class="status-link">点击此处查看网络状态</a>
+            </div>
+            <div id="type2" class="network-indicator" style="display: none;">
+              当前网络可用性：
+              <span class="status-dot status-available"></span>
+              <span class="status-text status-available">可用</span>
+              <a href="https://discord.com/login" class="status-link">点击此处查看网络状态</a>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- 右侧：二维码区域 -->
+      <div class="qr-section">
+        <div class="qr-container">
+          <img id="wechat" src="" alt="微信二维码" height="500px">
+          <div class="qr-info">
+            <h4>加客服微信</h4>
+            <p>反馈建议，商务合作洽谈请加微信，使用问题请直接联系店铺客服(8:30-1:00)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入功能模块 -->
+  <script src="./js/utils.js"></script>
+  <script src="./js/network.js"></script>
+  <script src="./js/announcement.js"></script>
+  <script src="./js/login.js"></script>
+  <script src="./js/qrcode.js"></script>
+  
+  <!-- 主入口文件（放在最后） -->
+  <script src="./js/main.js"></script>
+  
+  <!-- 开发环境调试工具 -->
+  <script>
+    // 检查是否为开发环境
+    const isDev = window.location.href.includes('localhost') || 
+                 window.location.href.includes('127.0.0.1') ||
+                 window.location.search.includes('dev=true');
+                 
+    if (isDev) {
+      // 动态加载调试工具
+      const debugScript = document.createElement('script');
+      debugScript.src = './js/debug.js';
+      debugScript.onload = function() {
+        console.log('📊 开发环境调试工具已加载');
+      };
+      document.body.appendChild(debugScript);
+    }
+  </script>
+</body>
+
 </html>

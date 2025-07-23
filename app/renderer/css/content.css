@@ -1,0 +1,138 @@
+body {
+    padding: 0;
+    margin: 0;
+    /* background: gainsboro; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+.box {
+    color: white;
+    background-color: #313339;
+    padding: 40px;
+
+    display: flex;
+    justify-content: center;
+}
+
+.box > .content {
+    min-width: 300px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.verification {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+}
+
+.verification>input,
+.verification>button {
+    height: 2.2rem;
+    width: 100%;
+    min-width: 200px;
+}
+
+select{
+    height: 2.2rem;
+    width: 100%;
+    min-width: 200px; 
+    color: white;
+
+    padding: 2px 12px;
+
+    background-color: #1e1f22;
+    border: 1px solid #1e1f22;
+
+    box-sizing: border-box;
+
+    margin: 0px 0px 10px 0px; 
+}
+
+.verification>input {
+    /* height: 25px; */
+    color: white;
+
+    padding: 2px 12px;
+
+    background-color: #1e1f22;
+    border: 1px solid #1e1f22;
+
+    box-sizing: border-box;
+
+    margin: 20px 0px;
+}
+
+.verification>input:focus-visible {
+    /* border: 1px solid #ddd; */
+    /* outline: aliceblue; */
+    outline: transparent;
+}
+
+
+.verification>button {
+    font-size: 1.2rem;
+    padding: 5px 30px;
+    background: #5865F2;
+    border: 2px solid #5865F2;
+    color: white;
+
+    cursor: pointer;
+    border-radius: 4px;
+
+    margin-top: 10px;
+}
+
+.searchBt{
+    font-size: 1rem;
+    background: #5865F2;
+    border: 2px solid #5865F2;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+    height: 2.2rem;
+    width: 100px;
+    margin-left: 10px;
+}
+
+.tips,
+.contacts {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tips strong,
+.contacts strong {
+    color: #ddd;
+}
+
+.tips > h2,
+.contacts > h2 {
+    margin: 0;
+}
+
+.tips > p,
+.contacts > p {
+    margin: 10px 0px 0px 0px;
+    color: #bbb;
+}
+
+.artwork-L5TAwQ {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+}
