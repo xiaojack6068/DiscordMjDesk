@@ -1,42 +1,42 @@
-/* 公告区域样式 */
-.announcement-container {
-  background-color: rgba(32, 34, 37, 0.7);
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 0 0 16px 0;
-  border-left: 3px solid #7289da;
+ /* 公告区域样式 */
+ .announcement-container {
+    background-color: rgba(32, 34, 37, 0.7);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0 0 16px 0;
+    border-left: 3px solid #7289da;
   /* 默认隐藏，只在网络不可用时显示 */
   display: none;
-}
-
-.announcement-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: 8px;
-  color: #dcddde;
-}
-
-.announcement-header img {
-  width: 20px;
-  height: 20px;
-  margin-right: 8px;
-}
-
-.announcement-header h2 {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0;
-  color: #ffffff;
-}
-
+  }
+  
+  .announcement-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    color: #dcddde;
+  }
+  
+  .announcement-header img {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+  }
+  
+  .announcement-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    color: #ffffff;
+  }
+  
 /* 公告内容区域 - 带固定高度和滚动条 */
-.announcement-content {
-  color: #dcddde;
-  font-size: 14px;
-  line-height: 1.4;
-  max-height: 150px; /* 设置固定高度 */
-  overflow-y: auto; /* 允许垂直滚动 */
-  padding-right: 5px; /* 为滚动条留出空间 */
+  .announcement-content {
+    color: #dcddde;
+    font-size: 14px;
+    line-height: 1.4;
+    max-height: 150px; /* 设置固定高度 */
+    overflow-y: auto; /* 允许垂直滚动 */
+    padding-right: 5px; /* 为滚动条留出空间 */
   padding-bottom: 8px;
 }
 
@@ -58,27 +58,27 @@
 
 .announcement-content p:last-child {
   margin-bottom: 0;
-}
-
-/* 定制滚动条样式 */
-.announcement-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-.announcement-content::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
-}
-
-.announcement-content::-webkit-scrollbar-thumb {
-  background: rgba(114, 137, 218, 0.6);
-  border-radius: 3px;
-}
-
-.announcement-content::-webkit-scrollbar-thumb:hover {
-  background: rgba(114, 137, 218, 0.8);
-}
-
+  }
+  
+  /* 定制滚动条样式 */
+  .announcement-content::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .announcement-content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+  }
+  
+  .announcement-content::-webkit-scrollbar-thumb {
+    background: rgba(114, 137, 218, 0.6);
+    border-radius: 3px;
+  }
+  
+  .announcement-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(114, 137, 218, 0.8);
+  }
+  
 /* 响应式调整 */
 @media (max-width: 768px) {
   .announcement-content {
@@ -98,4 +98,4 @@
   .announcement-content {
     font-size: 13px;
   }
-}
+  }

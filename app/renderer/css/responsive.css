@@ -1,0 +1,334 @@
+/* ==========================================================================
+   响应式样式文件 - responsive.css
+   包含：移动端适配、平板适配、桌面端优化
+   ========================================================================== */
+
+/* ==========================================================================
+   平板端适配 (1024px 及以下)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    /* 登录卡片改为垂直布局 */
+    .login-card {
+        flex-direction: column;
+        max-width: 500px;
+    }
+    
+    /* 二维码区域调整 */
+    .qr-section {
+        flex: none;
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+        padding: var(--spacing-xxl);
+    }
+    
+    /* 登录表单区域调整 */
+    .login-form {
+        min-width: auto;
+    }
+    
+    /* 二维码尺寸调整 */
+    .qr-container img {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+/* ==========================================================================
+   移动端适配 (768px 及以下)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Logo 调整 */
+    .logo-container {
+        top: var(--spacing-lg);
+        left: var(--spacing-lg);
+    }
+    
+    .discord-logo {
+        height: 28px;
+    }
+    
+    /* 主容器调整 */
+    .login-container {
+        padding: var(--spacing-lg);
+    }
+    
+    /* 表单和二维码区域内边距调整 */
+    .login-form,
+    .qr-section {
+        padding: var(--spacing-xxl);
+    }
+    
+    /* 欢迎文本调整 */
+    .welcome-text h1 {
+        font-size: var(--font-size-lg);
+    }
+    
+    .welcome-text p {
+        font-size: var(--font-size-sm);
+    }
+    
+    /* 二维码尺寸调整 */
+    .qr-container img {
+        width: 140px;
+        height: 140px;
+    }
+    
+    /* 表单间距调整 */
+    .auth-form {
+        gap: var(--spacing-lg);
+    }
+    
+    /* 按钮调整 */
+    .login-btn {
+        padding: var(--spacing-sm) var(--spacing-lg);
+        font-size: var(--font-size-sm);
+    }
+    
+    /* 公告容器调整 */
+    .announcement-container {
+        padding: var(--spacing-md);
+        margin-bottom: var(--spacing-lg);
+    }
+    
+    .announcement-content {
+        max-height: 100px;
+    }
+}
+
+/* ==========================================================================
+   小屏移动端适配 (480px 及以下)
+   ========================================================================== */
+@media (max-width: 480px) {
+    /* 主容器最小内边距 */
+    .login-container {
+        padding: var(--spacing-md);
+    }
+    
+    /* 表单和二维码区域最小内边距 */
+    .login-form {
+        padding: var(--spacing-xl);
+    }
+    
+    .qr-section {
+        padding: var(--spacing-lg);
+    }
+    
+    /* 二维码最小尺寸 */
+    .qr-container img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    /* 欢迎文本进一步调整 */
+    .welcome-text {
+        margin-bottom: var(--spacing-xxl);
+    }
+    
+    .welcome-text h1 {
+        font-size: 18px;
+    }
+    
+    .welcome-text p {
+        font-size: 13px;
+    }
+    
+    /* 表单元素调整 */
+    input[type="text"],
+    input[type="password"],
+    input[type="email"] {
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-sm);
+    }
+    
+    /* 按钮进一步调整 */
+    .login-btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        margin-top: var(--spacing-lg);
+    }
+    
+    /* 公告区域最小化 */
+    .announcement-container {
+        padding: var(--spacing-sm);
+    }
+    
+    .announcement-content {
+        max-height: 80px;
+        font-size: 13px;
+    }
+    
+    /* 网络状态指示器调整 */
+    .network-indicator {
+        font-size: 11px;
+        gap: var(--spacing-xs);
+    }
+    
+    /* 二维码信息文本调整 */
+    .qr-info h3 {
+        font-size: var(--font-size-sm);
+    }
+    
+    .qr-info p {
+        font-size: 13px;
+    }
+    
+    .qr-info small {
+        font-size: 11px;
+    }
+}
+
+/* ==========================================================================
+   超小屏适配 (360px 及以下)
+   ========================================================================== */
+@media (max-width: 360px) {
+    /* 极限压缩布局 */
+    .login-container {
+        padding: var(--spacing-sm);
+    }
+    
+    .login-form,
+    .qr-section {
+        padding: var(--spacing-lg);
+    }
+    
+    /* 二维码极限尺寸 */
+    .qr-container img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    /* 文本进一步压缩 */
+    .welcome-text h1 {
+        font-size: 16px;
+    }
+    
+    .welcome-text p {
+        font-size: 12px;
+    }
+    
+    /* 表单元素最小尺寸 */
+    input[type="text"],
+    input[type="password"],
+    input[type="email"] {
+        font-size: 13px;
+        padding: var(--spacing-sm);
+    }
+    
+    .form-group label {
+        font-size: 10px;
+    }
+    
+    /* 按钮最小尺寸 */
+    .login-btn {
+        font-size: 13px;
+        padding: var(--spacing-sm);
+    }
+}
+
+/* ==========================================================================
+   大屏优化 (1440px 及以上)
+   ========================================================================== */
+@media (min-width: 1440px) {
+    /* 登录卡片可以更大 */
+    .login-card {
+        max-width: 900px;
+    }
+    
+    /* 二维码区域可以更宽 */
+    .qr-section {
+        flex: 0 0 350px;
+        padding: var(--spacing-huge);
+    }
+    
+    /* 登录表单区域更宽敞 */
+    .login-form {
+        padding: 50px;
+    }
+    
+    /* 二维码可以更大 */
+    .qr-container img {
+        width: 200px;
+        height: 200px;
+    }
+    
+    /* 文本可以更大 */
+    .welcome-text h1 {
+        font-size: 28px;
+    }
+    
+    .welcome-text p {
+        font-size: 18px;
+    }
+}
+
+/* ==========================================================================
+   超大屏优化 (1920px 及以上)
+   ========================================================================== */
+@media (min-width: 1920px) {
+    /* 登录卡片最大尺寸 */
+    .login-card {
+        max-width: 1000px;
+    }
+    
+    /* Logo 可以更大 */
+    .discord-logo {
+        height: 40px;
+    }
+    
+    /* 二维码最大尺寸 */
+    .qr-container img {
+        width: 220px;
+        height: 220px;
+    }
+}
+
+/* ==========================================================================
+   高度适配
+   ========================================================================== */
+
+/* 低高度屏幕适配 */
+@media (max-height: 600px) {
+    .login-container {
+        padding: var(--spacing-sm);
+    }
+    
+    .login-form,
+    .qr-section {
+        padding: var(--spacing-lg);
+    }
+    
+    .welcome-text {
+        margin-bottom: var(--spacing-lg);
+    }
+    
+    .auth-form {
+        gap: var(--spacing-md);
+    }
+    
+    .login-btn {
+        margin-top: var(--spacing-md);
+    }
+    
+    .qr-container img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* ==========================================================================
+   打印样式
+   ========================================================================== */
+@media print {
+    .login-background,
+    .qr-section {
+        display: none;
+    }
+    
+    .login-card {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .login-form {
+        padding: 20px;
+    }
+}

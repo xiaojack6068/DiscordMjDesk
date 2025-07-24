@@ -1,0 +1,138 @@
+/* ==========================================================================
+   布局样式文件 - layout.css
+   包含：页面布局、容器、网格系统、定位
+   ========================================================================== */
+
+/* 背景图片 */
+.login-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* Logo 容器 */
+.logo-container {
+    position: fixed;
+    top: var(--spacing-xxl);
+    left: var(--spacing-xxl);
+    z-index: 1000;
+}
+
+.discord-logo {
+    width: auto;
+    height: 32px;
+}
+
+/* 主登录容器 */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: var(--spacing-xl);
+}
+
+/* 登录卡片 - 包含左右两栏的主容器 */
+.login-card {
+    display: flex;
+    background-color: var(--bg-primary);
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow-heavy);
+    overflow: hidden;
+    max-width: 800px;
+    width: 100%;
+    min-height: 500px;
+}
+
+/* 登录表单区域 - 左侧 */
+.login-form {
+    flex: 1;
+    padding: var(--spacing-huge);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 400px;
+}
+
+/* 二维码区域 - 右侧 */
+.qr-section {
+    flex: 0 0 300px;
+    background-color: var(--bg-secondary);
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--spacing-xxl);
+    border-left: 1px solid var(--border-color);
+}
+
+/* 二维码容器 */
+.qr-container {
+    text-align: center;
+}
+
+.qr-container img {
+    width: 176px;
+    height: 176px;
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-lg);
+    background-color: var(--text-primary);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    object-fit: contain;
+    border: 2px solid var(--border-color);
+    box-sizing: border-box;
+}
+
+/* 二维码加载状态 */
+.qr-container img[src=""],
+.qr-container img:not([src]) {
+    background-color: var(--bg-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='%23b5bac1' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 40px 40px;
+}
+
+/* 公告容器布局 */
+.announcement-container {
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    border: 1px solid var(--border-color);
+}
+
+.announcement-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.announcement-content {
+    max-height: 120px;
+    overflow-y: auto;
+    padding-right: var(--spacing-sm);
+}
+
+/* 网络状态布局 */
+#network-status {
+    margin-top: var(--spacing-lg);
+}
+
+.network-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    gap: var(--spacing-sm);
+}
