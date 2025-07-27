@@ -5,6 +5,11 @@
 
 // 初始化登录模块
 function initLogin() {
+  // 初始化授权API
+  if (!initializeAuthAPI()) {
+    return;
+  }
+  
   // 设置密码输入框行为
   setupPasswordInput();
   
@@ -110,29 +115,73 @@ function handleLoginAttempt() {
 }
 
 // 执行登录
-function performLogin(password) {
+async function performLogin(password) {
   console.log('验证授权码中...');
   
-  // 模拟API请求
-  setTimeout(() => {
-    try {
-      if (password === 'admin123') { // 测试用密码
-        handleLoginSuccess();
-      } else {
-        handleLoginFailure('授权码验证失败');
+  // 检查Discord授权API是否可用
+  if (!checkAuthAPIAvailability()) {
+    handleLoginFailure('授权系统不可用，请刷新页面重试');
+    return;
+  }
+  
+  try {
+    // 使用Discord授权API进行登录
+    const loginResult = await window.discordAuthAPI.login(password);
+    
+    if (loginResult.success) {
+      // 登录成功
+      showSuccessMessage(loginResult.message || '登录成功！Discord正在启动...');
+      
+      // 显示用户信息（可选）
+      if (loginResult.userInfo) {
+        console.log('用户信息:', loginResult.userInfo);
       }
-    } catch (error) {
-      handleLoginFailure('登录过程发生错误');
-      console.error('登录错误:', error);
+      
+      // 登录成功后的处理
+      setTimeout(() => {
+        console.log('Discord应用已启动');
+        // 可以在这里添加额外的成功后处理逻辑
+      }, 2000);
+    } else {
+      // 登录失败
+      handleLoginFailure(loginResult.error || '授权码验证失败，请检查后重试');
     }
-  }, 1000);
+  } catch (error) {
+    console.error('登录过程发生错误:', error);
+    handleLoginFailure('登录过程发生错误，请稍后重试');
+  }
+}
+
+// 检查Discord授权API是否可用
+function checkAuthAPIAvailability() {
+  if (!window.discordAuthAPI) {
+    console.error('Discord授权API未加载');
+    return false;
+  }
+  return true;
+}
+
+// 初始化时检查API可用性
+function initializeAuthAPI() {
+  if (!checkAuthAPIAvailability()) {
+    showErrorMessage('授权系统初始化失败，请刷新页面重试');
+    return false;
+  }
+  
+  // 检查是否已经登录
+  if (window.discordAuthAPI.isLoggedIn()) {
+    console.log('检测到已有有效登录状态');
+    // 可以选择自动跳转或显示提示
+  }
+  
+  return true;
 }
 
 // 处理登录成功
 function handleLoginSuccess() {
   console.log('登录成功');
   showSuccessMessage('登录成功，正在跳转...');
-  // 登录成功跳转到Dsicord 界面
+  // 登录成功跳转到Discord 界面
 }
 
 // 处理登录失败
