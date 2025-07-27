@@ -90,6 +90,54 @@ const electronAPI = {
         ipcRenderer.send('openImgUrl', url);
     },
 
+    // 安全的token管理
+    auth: {
+        // 安全设置token
+        setToken: async (tokenData) => {
+            try {
+                return await ipcRenderer.invoke('secure-set-token', tokenData);
+            } catch (error) {
+                console.error('Token设置失败:', error);
+                return { success: false, error: error.message };
+            }
+        },
+        
+        // 获取token
+        getToken: async () => {
+            try {
+                return await ipcRenderer.invoke('secure-get-token');
+            } catch (error) {
+                console.error('Token获取失败:', error);
+                return { success: false, error: error.message };
+            }
+        },
+        
+        // 清除token
+        clearToken: async () => {
+            try {
+                return await ipcRenderer.invoke('secure-clear-token');
+            } catch (error) {
+                console.error('Token清除失败:', error);
+                return { success: false, error: error.message };
+            }
+        },
+        
+        // 启动Discord应用
+        launchDiscord: async (options = {}) => {
+            try {
+                return await ipcRenderer.invoke('launch-discord-app', options);
+            } catch (error) {
+                console.error('Discord启动失败:', error);
+                return { success: false, error: error.message };
+            }
+        }
+    },
+
+    // 显示mac
+    showMac: (callback) => {
+      ipcRenderer.on('show-mac', (event, message) => {callback(event, message)})
+    },
+
     // 模态窗口控制
     modal: {
         // 打开模态窗口
