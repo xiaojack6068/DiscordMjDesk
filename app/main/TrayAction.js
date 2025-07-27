@@ -17,26 +17,45 @@ const trayImagePath =  nativeImage.createFromPath(path.join(
  * 创建系统托盘图标和菜单
  * @class TrayClass
  * @param {BrowserWindow} win 主窗口对象
+ * @param {Object} appState 应用状态对象
+ * @param {Function} getDiscordWindow 获取Discord窗口的函数
  */
 class TrayClass {
     /**
      * 创建系统托盘图标和菜单
      * @param {BrowserWindow} win 主窗口对象
+     * @param {Object} appState 应用状态对象
+     * @param {Function} getDiscordWindow 获取Discord窗口的函数
      * @returns 返回创建的托盘对象
      */
-    static createTray(win) {
+    static createTray(win, appState, getDiscordWindow) {
         // 创建托盘图标
         const tray = new Tray(trayImagePath);
 
         // 设置图标提示
         tray.setToolTip(APP_NAME);
 
-        // 点击图标显示和隐藏主窗口
+        // 点击图标智能控制当前活动窗口
         tray.on('click', () => {
-            if (win.isVisible()) {
-                win.hide();
+            if (appState.isDiscordActive) {
+                // 如果Discord界面激活，控制Discord窗口
+                const discordWin = getDiscordWindow();
+                if (discordWin && !discordWin.isDestroyed()) {
+                    if (discordWin.isVisible()) {
+                        discordWin.hide();
+                    } else {
+                        discordWin.show();
+                        discordWin.focus();
+                    }
+                }
             } else {
-                win.show();
+                // 如果没有Discord界面，控制主窗口
+                if (win.isVisible()) {
+                    win.hide();
+                } else {
+                    win.show();
+                    win.focus();
+                }
             }
         });
 

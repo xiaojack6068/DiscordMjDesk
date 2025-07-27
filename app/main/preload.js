@@ -130,6 +130,26 @@ const electronAPI = {
                 console.error('Discord启动失败:', error);
                 return { success: false, error: error.message };
             }
+        },
+        
+        // 隐藏主窗口
+        hideMainWindow: async () => {
+            try {
+                return await ipcRenderer.invoke('hide-main-window');
+            } catch (error) {
+                console.error('隐藏主窗口失败:', error);
+                return { success: false, error: error.message };
+            }
+        },
+        
+        // 显示主窗口
+        showMainWindow: async () => {
+            try {
+                return await ipcRenderer.invoke('show-main-window');
+            } catch (error) {
+                console.error('显示主窗口失败:', error);
+                return { success: false, error: error.message };
+            }
         }
     },
 

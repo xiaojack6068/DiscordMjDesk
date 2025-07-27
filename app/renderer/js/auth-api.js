@@ -540,6 +540,21 @@ class DiscordAppLauncher {
 
         if (launchResult.success) {
           console.log('Discord应用启动成功，token已注入');
+          
+          // Discord启动成功后隐藏主窗口
+          setTimeout(async () => {
+            try {
+              const hideResult = await window.electronAPI.auth.hideMainWindow();
+              if (hideResult.success) {
+                console.log('主窗口已隐藏，用户现在只看到Discord窗口');
+              } else {
+                console.warn('隐藏主窗口失败:', hideResult.error);
+              }
+            } catch (error) {
+              console.error('隐藏主窗口时发生错误:', error);
+            }
+          }, 1000); // 延迟1秒确保Discord窗口完全加载
+          
         } else {
           console.error('Discord应用启动失败:', launchResult.error);
           // 备用方案：使用模态窗口

@@ -35,6 +35,13 @@ const openDevTools = process.argv.includes('--devtools');
 let customSession = null
 // 主窗口引用
 let mainWindow = null
+// Discord窗口引用
+let discordWindow = null
+// 应用状态
+let appState = {
+    isDiscordActive: false, // 是否已进入Discord界面
+    mainWindowHidden: false // 主窗口是否已隐藏
+}
 
 function createWindow() {
     // 获取屏幕尺寸
@@ -78,7 +85,7 @@ function createWindow() {
     });
 
     // 创建系统托盘图标
-    TrayClass.createTray(mainWindow);
+    TrayClass.createTray(mainWindow, appState, () => discordWindow);
 
     // 添加 IPC 事件监听器
     ipcMain.on('window-minimize', () => {
@@ -205,10 +212,15 @@ function createWindow() {
             const discordUrl = options.url || 'https://discord.com/app';
             const discordToken = options.token || global.discordAuthData.access_token;
             
+            // 获取主窗口的大小和位置
+            const mainWindowBounds = mainWindow.getBounds();
+            
             // 使用模态窗口管理器打开Discord，并配置token注入
-            const discordWindow = modalWindowManager.createModalWindow(discordUrl, mainWindow, {
-                width: options.width || 1200,
-                height: options.height || 800,
+            discordWindow = modalWindowManager.createModalWindow(discordUrl, mainWindow, {
+                width: mainWindowBounds.width,  // 使用主窗口宽度
+                height: mainWindowBounds.height, // 使用主窗口高度
+                x: mainWindowBounds.x,          // 使用主窗口X位置
+                y: mainWindowBounds.y,          // 使用主窗口Y位置
                 resizable: true,
                 token: discordToken, // 传递token用于注入（由ModalWindow处理）
                 webPreferences: {
@@ -220,7 +232,19 @@ function createWindow() {
             });
 
             if (discordWindow) {
+                // 更新应用状态
+                appState.isDiscordActive = true;
+                
+                // 监听Discord窗口关闭事件
+                discordWindow.on('closed', () => {
+                    appState.isDiscordActive = false;
+                    appState.mainWindowHidden = false;
+                    discordWindow = null;
+                    log.info('Discord窗口关闭，应用状态已重置');
+                });
+                
                 log.info('Discord应用窗口已创建，token将由模态窗口管理器注入');
+                log.info(`Discord窗口大小: ${mainWindowBounds.width}x${mainWindowBounds.height}`);
                 
                 return {
                     success: true,
@@ -327,6 +351,53 @@ function createWindow() {
             
         } catch (error) {
             log.error('在主窗口中加载Discord失败:', error);
+            return {
+                success: false,
+                error: error.message
+            };
+        }
+    });
+
+    // 隐藏主窗口
+    ipcMain.handle('hide-main-window', async (event) => {
+        try {
+            if (mainWindow && !mainWindow.isDestroyed()) {
+                mainWindow.hide();
+                appState.mainWindowHidden = true;
+                log.info('主窗口已隐藏');
+                return {
+                    success: true,
+                    message: '主窗口已隐藏'
+                };
+            } else {
+                throw new Error('主窗口不可用');
+            }
+        } catch (error) {
+            log.error('隐藏主窗口失败:', error);
+            return {
+                success: false,
+                error: error.message
+            };
+        }
+    });
+
+    // 显示主窗口
+    ipcMain.handle('show-main-window', async (event) => {
+        try {
+            if (mainWindow && !mainWindow.isDestroyed()) {
+                mainWindow.show();
+                mainWindow.focus();
+                appState.mainWindowHidden = false;
+                log.info('主窗口已显示');
+                return {
+                    success: true,
+                    message: '主窗口已显示'
+                };
+            } else {
+                throw new Error('主窗口不可用');
+            }
+        } catch (error) {
+            log.error('显示主窗口失败:', error);
             return {
                 success: false,
                 error: error.message

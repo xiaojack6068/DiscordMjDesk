@@ -23,10 +23,10 @@ class ModalWindowManager {
             parent: parentWindow,
             modal: false,               // 取消模态效果，允许主窗口操作
             show: false,
-            resizable: false,           // 禁用调整大小
-            minimizable: false,         // 禁用最小化
-            maximizable: false,         // 禁用最大化
-            fullscreenable: false,      // 禁用全屏
+            resizable: true,            // 默认允许调整大小
+            minimizable: true,          // 默认允许最小化
+            maximizable: true,          // 默认允许最大化
+            fullscreenable: true,       // 默认允许全屏
             closable: true,             // 保留关闭功能
             skipTaskbar: false,         // 在任务栏中显示独立图标
             icon: options.icon || path.join(__dirname, '..', '..', 'app', 'icons', 'icon.png'),
@@ -56,10 +56,19 @@ class ModalWindowManager {
         windowOptions.parent = parentWindow;
         windowOptions.modal = false;
 
-        // 强制禁用窗口控制按钮（除了关闭）
-        windowOptions.minimizable = false;
-        windowOptions.maximizable = false;
-        windowOptions.fullscreenable = false;
+        // 如果是Discord窗口，保留所有控制按钮
+        if (url && url.includes('discord.com')) {
+            windowOptions.minimizable = true;
+            windowOptions.maximizable = true;
+            windowOptions.fullscreenable = true;
+            windowOptions.resizable = true;
+            log.info('Discord窗口启用所有控制按钮');
+        } else {
+            // 非Discord窗口禁用部分控制按钮
+            windowOptions.minimizable = false;
+            windowOptions.maximizable = false;
+            windowOptions.fullscreenable = false;
+        }
 
         // 确保在任务栏显示
         windowOptions.skipTaskbar = false;
@@ -132,6 +141,13 @@ class ModalWindowManager {
         modalWindow.on('closed', () => {
             this.modalWindows.delete(modalWindow);
             log.info('模态窗口已关闭');
+            
+            // 如果是Discord窗口关闭，直接退出应用
+            if (url.includes('discord.com')) {
+                log.info('Discord窗口关闭，退出应用');
+                const { app } = require('electron');
+                app.quit();
+            }
         });
 
         // 阻止新窗口打开
