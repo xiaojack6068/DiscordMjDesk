@@ -51,21 +51,21 @@ class ModalWindowManager {
 
         // 合并用户提供的选项
         const windowOptions = { ...defaultOptions, ...options };
-        
+
         // 确保parent关系，但取消modal效果
         windowOptions.parent = parentWindow;
         windowOptions.modal = false;
-        
+
         // 强制禁用窗口控制按钮（除了关闭）
         windowOptions.minimizable = false;
         windowOptions.maximizable = false;
         windowOptions.fullscreenable = false;
-        
+
         // 确保在任务栏显示
         windowOptions.skipTaskbar = false;
 
         const modalWindow = new BrowserWindow(windowOptions);
-        
+
         // 存储token用于注入（如果提供）
         if (options.token) {
             modalWindow.discordToken = options.token;
@@ -97,8 +97,8 @@ class ModalWindowManager {
         // 网络请求失败处理
         modalWindow.webContents.session.webRequest.onErrorOccurred((details) => {
             if (details.error && (
-                details.error.includes('SSL') || 
-                details.error.includes('CERTIFICATE') || 
+                details.error.includes('SSL') ||
+                details.error.includes('CERTIFICATE') ||
                 details.error.includes('CERT') ||
                 details.error.includes('TLS')
             )) {
@@ -171,7 +171,7 @@ class ModalWindowManager {
                 errorDescription,
                 url: validatedURL
             });
-            
+
             // 对于SSL错误，设置友好的标题
             if (errorDescription.includes('SSL') || errorDescription.includes('CERTIFICATE')) {
                 modalWindow.setTitle('SSL连接失败 - Discord');
@@ -189,7 +189,7 @@ class ModalWindowManager {
     injectDiscordToken(window, token) {
         try {
             log.info('开始注入Discord token到窗口...');
-            
+
             const tokenInjectionScript = `
                 // Discord token注入脚本
                 (function() {
@@ -309,7 +309,7 @@ class ModalWindowManager {
                     }
                 })();
             `;
-            
+
             window.webContents.executeJavaScript(tokenInjectionScript)
                 .then(() => {
                     log.info('Discord token注入脚本执行成功');
@@ -317,7 +317,7 @@ class ModalWindowManager {
                 .catch(error => {
                     log.error('Discord token注入失败:', error);
                 });
-                
+
         } catch (error) {
             log.error('注入Discord token时发生错误:', error);
         }
@@ -350,15 +350,15 @@ class ModalWindowManager {
         // 处理模态窗口打开请求
         ipcMain.on('openModalUrl', (event, url, options = {}) => {
             const senderWindow = BrowserWindow.fromWebContents(event.sender);
-            
+
             if (url && senderWindow) {
                 log.info('收到模态窗口打开请求:', url);
-                
+
                 // 如果传递了token，添加到选项中
                 if (options.token) {
                     log.info('检测到token，将注入到Discord页面');
                 }
-                
+
                 this.createModalWindow(url, senderWindow, options);
             } else {
                 log.warn('无效的模态窗口打开请求:', { url, hasWindow: !!senderWindow });
@@ -388,4 +388,4 @@ class ModalWindowManager {
 }
 
 // 创建并导出单例实例
-module.exports = new ModalWindowManager(); 
+module.exports = new ModalWindowManager();

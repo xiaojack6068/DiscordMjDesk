@@ -21,7 +21,7 @@ let titleBar = null;
 // 等待 DOM 完全加载
 window.addEventListener('DOMContentLoaded', () => {
     console.log('🔥 DOM Content Loaded - 开始初始化');
-    
+
     // 点击事件处理
     document.addEventListener('click', (event) => {
         // 处理背景点击关闭大图
@@ -34,14 +34,14 @@ window.addEventListener('DOMContentLoaded', () => {
         if (event.target.tagName === 'A' && event.target.href) {
             event.preventDefault(); // 阻止默认的链接打开行为
             console.log('🔗 点击链接:', event.target.href);
-            
+
             // 获取链接的自定义属性用于配置模态窗口
             const modalOptions = {
                 width: event.target.dataset.modalWidth ? parseInt(event.target.dataset.modalWidth) : 1000,
                 height: event.target.dataset.modalHeight ? parseInt(event.target.dataset.modalHeight) : 700,
                 resizable: event.target.dataset.modalResizable !== 'false'
             };
-            
+
             console.log('📤 发送IPC消息: openModalUrl');
             console.log('📋 ipcRenderer 对象:', typeof ipcRenderer);
             ipcRenderer.send('openModalUrl', event.target.href, modalOptions);
@@ -71,10 +71,10 @@ const electronAPI = {
             titleBar.updateTitle(title);
         }
     },
-    
+
     // 获取标题栏实例
     getTitlebar: () => titleBar,
-    
+
     // 重新初始化标题栏
     reinitTitlebar: () => {
         if (titleBar) {
@@ -101,7 +101,7 @@ const electronAPI = {
                 return { success: false, error: error.message };
             }
         },
-        
+
         // 获取token
         getToken: async () => {
             try {
@@ -111,7 +111,7 @@ const electronAPI = {
                 return { success: false, error: error.message };
             }
         },
-        
+
         // 清除token
         clearToken: async () => {
             try {
@@ -121,7 +121,7 @@ const electronAPI = {
                 return { success: false, error: error.message };
             }
         },
-        
+
         // 启动Discord应用
         launchDiscord: async (options = {}) => {
             try {
@@ -135,7 +135,7 @@ const electronAPI = {
 
     // 显示mac
     showMac: (callback) => {
-      ipcRenderer.on('show-mac', (event, message) => {callback(event, message)})
+        ipcRenderer.on('show-mac', (event, message) => {callback(event, message)})
     },
 
     // 模态窗口控制
@@ -145,12 +145,12 @@ const electronAPI = {
             console.log('📤 通过API发送IPC消息: openModalUrl', url);
             ipcRenderer.send('openModalUrl', url, options);
         },
-        
+
         // 关闭所有模态窗口
         closeAll: () => {
             ipcRenderer.send('closeAllModalWindows');
         },
-        
+
         // 获取模态窗口数量
         getCount: async () => {
             return await ipcRenderer.invoke('getModalWindowCount');
@@ -162,11 +162,11 @@ const electronAPI = {
         minimize: () => {
             ipcRenderer.send('window-minimize');
         },
-        
+
         maximize: () => {
             ipcRenderer.send('window-maximize');
         },
-        
+
         close: () => {
             ipcRenderer.send('window-close');
         }

@@ -210,81 +210,17 @@ function createWindow() {
                 width: options.width || 1200,
                 height: options.height || 800,
                 resizable: true,
-                token: discordToken, // 传递token用于注入
+                token: discordToken, // 传递token用于注入（由ModalWindow处理）
                 webPreferences: {
                     nodeIntegration: false,
                     contextIsolation: true,
                     webSecurity: false, // 允许token注入
-                    sandbox: false,
-                    preload: path.join(__dirname, 'discord-token-injector.js') // 使用专门的预加载脚本注入token
+                    sandbox: false
                 }
             });
 
             if (discordWindow) {
-                log.info('Discord应用窗口已创建，准备注入token');
-                
-                // 在页面加载完成后注入token
-                discordWindow.webContents.once('dom-ready', () => {
-                    const tokenInjectionScript = `
-                        // Discord token注入脚本
-                        (function() {
-                            try {
-                                const token = '${discordToken}';
-                                console.log('开始注入Discord token...');
-                                
-                                // 方法1: 直接设置localStorage
-                                if (typeof localStorage !== 'undefined') {
-                                    localStorage.setItem('token', '"' + token + '"');
-                                    console.log('Token已注入到localStorage');
-                                }
-                                
-                                // 方法2: 设置到sessionStorage
-                                if (typeof sessionStorage !== 'undefined') {
-                                    sessionStorage.setItem('token', '"' + token + '"');
-                                    console.log('Token已注入到sessionStorage');
-                                }
-                                
-                                // 方法3: 尝试注入到Discord的内部存储
-                                setTimeout(() => {
-                                    try {
-                                        // Discord使用IndexedDB存储token
-                                        const request = indexedDB.open('discord', 1);
-                                        request.onsuccess = function(e) {
-                                            const db = e.target.result;
-                                            console.log('IndexedDB连接成功，尝试注入token');
-                                            
-                                            if (db.objectStoreNames.contains('user')) {
-                                                const transaction = db.transaction(['user'], 'readwrite');
-                                                const store = transaction.objectStore('user');
-                                                store.put({ id: 'token', value: token });
-                                                console.log('Token已注入到IndexedDB');
-                                            }
-                                        };
-                                    } catch (e) {
-                                        console.log('IndexedDB注入失败:', e);
-                                    }
-                                }, 1000);
-                                
-                                // 方法4: 尝试刷新页面让token生效
-                                setTimeout(() => {
-                                    console.log('Token注入完成，刷新页面...');
-                                    location.reload();
-                                }, 2000);
-                                
-                            } catch (error) {
-                                console.error('Token注入失败:', error);
-                            }
-                        })();
-                    `;
-                    
-                    discordWindow.webContents.executeJavaScript(tokenInjectionScript)
-                        .then(() => {
-                            log.info('Discord token注入脚本执行成功');
-                        })
-                        .catch(error => {
-                            log.error('Discord token注入失败:', error);
-                        });
-                });
+                log.info('Discord应用窗口已创建，token将由模态窗口管理器注入');
                 
                 return {
                     success: true,
@@ -295,6 +231,102 @@ function createWindow() {
             }
         } catch (error) {
             log.error('Discord应用启动失败:', error);
+            return {
+                success: false,
+                error: error.message
+            };
+        }
+    });
+
+    // 在主窗口中加载Discord
+    ipcMain.handle('load-discord-in-main-window', async (event, options = {}) => {
+        try {
+            // 验证是否有有效的token
+            if (!global.discordAuthData || Date.now() > global.discordAuthData.expires_at) {
+                throw new Error('无有效的认证token');
+            }
+
+            log.info('在主窗口中加载Discord...');
+            
+            const discordUrl = options.url || 'https://discord.com/app';
+            const discordToken = options.token || global.discordAuthData.access_token;
+            
+            // 在主窗口加载完成后注入token
+            mainWindow.webContents.once('dom-ready', () => {
+                const tokenInjectionScript = `
+                    // Discord token注入脚本
+                    (function() {
+                        try {
+                            const token = '${discordToken.replace(/'/g, "\\'")}';
+                            console.log('开始在主窗口注入Discord token...');
+                            
+                            // 注入到localStorage
+                            if (typeof localStorage !== 'undefined') {
+                                localStorage.setItem('token', '"' + token + '"');
+                                console.log('Token已注入到localStorage');
+                            }
+                            
+                            // 注入到sessionStorage
+                            if (typeof sessionStorage !== 'undefined') {
+                                sessionStorage.setItem('token', '"' + token + '"');
+                                console.log('Token已注入到sessionStorage');
+                            }
+                            
+                            // 拦截fetch请求
+                            const originalFetch = window.fetch;
+                            window.fetch = function(...args) {
+                                const [url, options] = args;
+                                
+                                if (url && typeof url === 'string' && url.includes('discord.com/api')) {
+                                    const headers = new Headers(options?.headers || {});
+                                    if (!headers.has('Authorization')) {
+                                        headers.set('Authorization', token);
+                                    }
+                                    
+                                    const newOptions = {
+                                        ...options,
+                                        headers: headers
+                                    };
+                                    
+                                    return originalFetch.call(this, url, newOptions);
+                                }
+                                
+                                return originalFetch.apply(this, args);
+                            };
+                            
+                            console.log('主窗口Discord token注入完成');
+                        } catch (error) {
+                            console.error('主窗口Token注入失败:', error);
+                        }
+                    })();
+                `;
+                
+                mainWindow.webContents.executeJavaScript(tokenInjectionScript)
+                    .then(() => {
+                        log.info('主窗口Discord token注入脚本执行成功');
+                    })
+                    .catch(error => {
+                        log.error('主窗口Discord token注入失败:', error);
+                    });
+            });
+            
+            // 在主窗口中加载Discord URL
+            mainWindow.loadURL(discordUrl)
+                .then(() => {
+                    log.info('Discord已在主窗口中加载');
+                })
+                .catch(error => {
+                    log.error('主窗口加载Discord失败:', error);
+                    throw error;
+                });
+            
+            return {
+                success: true,
+                message: 'Discord已在主窗口中加载'
+            };
+            
+        } catch (error) {
+            log.error('在主窗口中加载Discord失败:', error);
             return {
                 success: false,
                 error: error.message
