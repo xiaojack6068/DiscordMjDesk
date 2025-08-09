@@ -256,7 +256,7 @@ class DiscordOAuthManager {
       timeout: API_CONFIG.REQUEST_TIMEOUT,
       ...options,
       headers: {
-        'User-Agent': 'DiscordApp/1.0.0',
+        'User-Agent': navigator.userAgent, // 使用真实浏览器User-Agent
         ...options.headers
       }
     };
