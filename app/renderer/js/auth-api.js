@@ -515,12 +515,8 @@ class DiscordAppLauncher {
   showLaunchSuccess(userInfo) {
     const message = `欢迎 ${userInfo.username}！正在启动Discord...`;
 
-    // 使用现有的成功消息显示函数
-    if (window.loginModule && typeof showSuccessMessage === 'function') {
-      showSuccessMessage(message);
-    } else {
-      console.log(message);
-    }
+    // 显示启动成功消息
+    window.messageHelper.success(message);
   }
 
   // 跳转到Discord界面并注入token

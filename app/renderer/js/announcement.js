@@ -118,20 +118,10 @@ function handleAnnouncementLinkClick(event) {
   };
   
   // 使用日志工具记录链接点击
-  if (window.utils && window.utils.logger) {
-    window.utils.logger.logLinkClick('announcement', href, modalOptions);
-  }
+  window.loggerHelper.logLinkClick('announcement', href, modalOptions);
   
   // 使用IPC发送消息，打开模态窗口
-  if (window.ipcRenderer) {
-    // 发送IPC消息
-    window.ipcRenderer.send('openModalUrl', href, modalOptions);
-  } else if (window.utils && window.utils.ipc) {
-    // 使用工具模块发送
-    window.utils.ipc.send('openModalUrl', href);
-  } else {
-    console.error('IPC通信不可用，无法打开链接');
-  }
+  window.ipcHelper.send('openModalUrl', href, modalOptions);
   
   // 200ms后清除处理标记
   setTimeout(() => {

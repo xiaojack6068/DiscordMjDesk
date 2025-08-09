@@ -79,23 +79,4 @@
     background: rgba(114, 137, 218, 0.8);
   }
   
-/* 响应式调整 */
-@media (max-width: 768px) {
-  .announcement-content {
-    max-height: 120px; /* 小屏幕上减小高度 */
-  }
-}
-
-@media (max-width: 480px) {
-  .announcement-container {
-    padding: 10px 12px;
-  }
-  
-  .announcement-header h2 {
-    font-size: 14px;
-  }
-  
-  .announcement-content {
-    font-size: 13px;
-  }
-  }
+/* 注意：响应式样式已移至 responsive.css 统一管理 */

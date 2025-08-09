@@ -1,11 +1,12 @@
-.link {
-    color: #559af5;
-    cursor: pointer;
-}
+/* 
+ * 注意：基础链接样式已移至 components.css 中的 .status-link 类
+ * 此文件保留特殊链接样式
+ */
 
+/* 特殊链接样式 - 与 components.css 中的基础链接样式区分 */
 .anc a,
 .tips a {
-    text-decoration: none; /* 去除下划线 */
+    text-decoration: none;
     color: #559af5;
     cursor: pointer;
 }

@@ -57,16 +57,10 @@ function setupGlobalLinkHandler() {
       };
       
       // 使用日志工具记录链接点击
-      if (window.utils && window.utils.logger) {
-        window.utils.logger.logLinkClick('global', event.target.href, modalOptions);
-      }
+      window.loggerHelper.logLinkClick('global', event.target.href, modalOptions);
       
-      console.log('📤 发送IPC消息: openModalUrl');
-      if (window.ipcRenderer) {
-        window.ipcRenderer.send('openModalUrl', event.target.href, modalOptions);
-      } else {
-        console.error('ipcRenderer 不可用');
-      }
+      // 发送IPC消息打开模态窗口
+      window.ipcHelper.send('openModalUrl', event.target.href, modalOptions);
       
       // 200ms后重置状态，允许处理新的点击
       setTimeout(() => {

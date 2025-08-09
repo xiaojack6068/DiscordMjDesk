@@ -105,7 +105,7 @@ function handleLoginAttempt() {
   
   // 检查网络状态
   if (window.networkModule && !window.networkModule.isConnected()) {
-    showInputError(passwordInput, '网络不可用，请检查您的网络连接');
+    window.messageHelper.loginError('网络不可用，请检查您的网络连接');
     resetLoginButton();
     return;
   }
@@ -120,7 +120,8 @@ async function performLogin(password) {
   
   // 检查Discord授权API是否可用
   if (!checkAuthAPIAvailability()) {
-    handleLoginFailure('授权系统不可用，请刷新页面重试');
+    window.messageHelper.loginError('授权系统不可用，请刷新页面重试');
+    resetLoginButton();
     return;
   }
   
@@ -130,7 +131,7 @@ async function performLogin(password) {
     
     if (loginResult.success) {
       // 登录成功
-      showSuccessMessage(loginResult.message || '登录成功！Discord正在启动...');
+      window.messageHelper.success(loginResult.message || '登录成功！Discord正在启动...');
       
       // 显示用户信息（可选）
       if (loginResult.userInfo) {
@@ -144,11 +145,13 @@ async function performLogin(password) {
       }, 2000);
     } else {
       // 登录失败
-      handleLoginFailure(loginResult.error || '授权码验证失败，请检查后重试');
+      window.messageHelper.loginError(loginResult.error || '授权码验证失败，请检查后重试');
+      resetLoginButton();
     }
   } catch (error) {
     console.error('登录过程发生错误:', error);
-    handleLoginFailure('登录过程发生错误，请稍后重试');
+    window.messageHelper.loginError('登录过程发生错误，请稍后重试');
+    resetLoginButton();
   }
 }
 
@@ -164,7 +167,7 @@ function checkAuthAPIAvailability() {
 // 初始化时检查API可用性
 function initializeAuthAPI() {
   if (!checkAuthAPIAvailability()) {
-    showErrorMessage('授权系统初始化失败，请刷新页面重试');
+    window.messageHelper.error('授权系统初始化失败，请刷新页面重试');
     return false;
   }
   
@@ -180,27 +183,11 @@ function initializeAuthAPI() {
 // 处理登录成功
 function handleLoginSuccess() {
   console.log('登录成功');
-  showSuccessMessage('登录成功，正在跳转...');
+  window.messageHelper.success('登录成功，正在跳转...');
   // 登录成功跳转到Discord 界面
 }
 
-// 处理登录失败
-function handleLoginFailure(reason) {
-  console.log('登录失败:', reason);
-  
-  // 重置按钮状态
-  resetLoginButton();
-  
-  // 获取密码输入框
-  const passwordInput = document.getElementById('password');
-  if (passwordInput) {
-    // 移除之前的错误提示
-    removeErrorMessage();
-    
-    // 显示输入框下方的错误提示
-    showInputError(passwordInput, '登录失败，请检查授权码是否正确');
-  }
-}
+// 注意：handleLoginFailure 函数已被移除，直接使用 window.messageHelper.loginError
 
 // 重置登录按钮
 function resetLoginButton() {
@@ -250,121 +237,11 @@ function showInputError(input, message) {
   }, 100);
 }
 
-// 显示错误消息
-function showErrorMessage(message) {
-  try {
-    // 首先尝试使用layer.js
-    if (typeof layer !== 'undefined' && layer && typeof layer.msg === 'function') {
-      layer.msg(message, { 
-        icon: 2,
-        time: 3000,
-        end: function() {
-          // 弹窗关闭后重新聚焦密码输入框
-          const passwordInput = document.getElementById('password');
-          if (passwordInput) {
-            setTimeout(() => {
-              passwordInput.type = 'text'; // 聚焦时显示明文
-              passwordInput.focus();
-              passwordInput.select();
-            }, 100);
-          }
-        }
-      });
-      return;
-    }
-    
-    // 备用方案：创建DOM消息
-    const existingMsg = document.getElementById('global-message');
-    if (existingMsg) existingMsg.remove();
-    
-    const msgElement = document.createElement('div');
-    msgElement.id = 'global-message';
-    msgElement.textContent = message;
-    msgElement.style.cssText = `
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 10px 20px;
-      background-color: rgba(240, 71, 71, 0.9);
-      color: white;
-      border-radius: 4px;
-      z-index: 9999;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    `;
-    
-    document.body.appendChild(msgElement);
-    
-    // 自动消失后重新聚焦
-    setTimeout(() => {
-      msgElement.remove();
-      const passwordInput = document.getElementById('password');
-      if (passwordInput) {
-        passwordInput.type = 'text'; // 聚焦时显示明文
-        passwordInput.focus();
-        passwordInput.select();
-      }
-    }, 3000);
-    
-    console.error(`错误: ${message}`);
-  } catch (e) {
-    console.error('显示错误消息失败:', e);
-    alert(message);
-    // alert关闭后也要聚焦
-    const passwordInput = document.getElementById('password');
-    if (passwordInput) {
-      setTimeout(() => {
-        passwordInput.type = 'text'; // 聚焦时显示明文
-        passwordInput.focus();
-        passwordInput.select();
-      }, 100);
-    }
-  }
-}
-
-// 显示成功消息
-function showSuccessMessage(message) {
-  try {
-    // 首先尝试使用layer.js
-    if (typeof layer !== 'undefined' && layer && typeof layer.msg === 'function') {
-      layer.msg(message, { 
-        icon: 1,
-        time: 2000
-      });
-      return;
-    }
-    
-    // 备用方案：创建DOM消息
-    const existingMsg = document.getElementById('global-message');
-    if (existingMsg) existingMsg.remove();
-    
-    const msgElement = document.createElement('div');
-    msgElement.id = 'global-message';
-    msgElement.textContent = message;
-    msgElement.style.cssText = `
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 10px 20px;
-      background-color: rgba(76, 175, 80, 0.9);
-      color: white;
-      border-radius: 4px;
-      z-index: 9999;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    `;
-    
-    document.body.appendChild(msgElement);
-    
-    // 自动消失
-    setTimeout(() => msgElement.remove(), 2000);
-    
-    console.log(`成功: ${message}`);
-  } catch (e) {
-    console.error('显示成功消息失败:', e);
-    alert(message);
-  }
-}
+// 注意：showErrorMessage 和 showSuccessMessage 函数已被移除
+// 现在统一使用 window.messageHelper 中的方法：
+// - window.messageHelper.success(message) - 显示成功消息
+// - window.messageHelper.error(message) - 显示错误消息  
+// - window.messageHelper.loginError(message) - 登录错误（自动聚焦输入框）
 
 // 移除错误提示
 function removeErrorMessage() {

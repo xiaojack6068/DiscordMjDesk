@@ -211,43 +211,7 @@ input.input-error {
     background-color: var(--color-success);
 }
 
-/* ==========================================================================
-   公告组件
-   ========================================================================== */
-
-.announcement-header h3 {
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 0;
-}
-
-.announcement-header .toggle-btn {
-    background: none;
-    border: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    font-size: var(--font-size-sm);
-    padding: var(--spacing-xs);
-    border-radius: var(--border-radius-small);
-    transition: var(--transition-fast);
-}
-
-.announcement-header .toggle-btn:hover {
-    background-color: var(--bg-tertiary);
-    color: var(--text-primary);
-}
-
-.announcement-content p {
-    color: var(--text-secondary);
-    font-size: var(--font-size-sm);
-    line-height: 1.5;
-    margin-bottom: var(--spacing-md);
-}
-
-.announcement-content p:last-child {
-    margin-bottom: 0;
-}
+/* 注意：公告组件样式已移至 announcement.css 专用文件 */
 
 .loading-text {
     color: var(--text-muted);
