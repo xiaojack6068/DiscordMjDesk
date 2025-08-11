@@ -127,6 +127,14 @@ class ModalWindowManager {
         // 窗口准备好后显示
         modalWindow.once('ready-to-show', () => {
             modalWindow.show();
+            
+            // 检查是否开启 devtools
+            const openDevTools = process.argv.includes('--devtools');
+            if (openDevTools && url.includes('discord.com')) {
+                modalWindow.webContents.openDevTools();
+                log.info('Discord窗口已打开devtools');
+            }
+            
             log.info('模态窗口已显示:', url);
         });
 
